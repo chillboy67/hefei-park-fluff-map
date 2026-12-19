@@ -1,0 +1,12 @@
+{
+  "envId": "",
+  "functionRoot": "./cloudfunctions",
+  "functions": [
+    {
+      "name": "reportApi",
+      "handler": "index.main",
+      "timeout": 10,
+      "installDependency": true
+    }
+  ]
+}

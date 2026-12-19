@@ -1,0 +1,255 @@
+page {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.page-shell {
+  padding: 24rpx;
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.section-title text:first-child {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.section-title text:last-child {
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  box-shadow: 0 12rpx 36rpx rgba(15, 23, 42, 0.06);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.chip {
+  padding: 12rpx 22rpx;
+  border-radius: 999rpx;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 24rpx;
+  line-height: 1;
+}
+
+.chip.active {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.muted {
+  color: #64748b;
+}
+
+.button-primary {
+  height: 88rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-size: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button-secondary {
+  height: 88rpx;
+  border-radius: 16rpx;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-dark {
+  min-height: 100vh;
+  background: #020617;
+  color: #e2e8f0;
+}
+
+.theme-dark .card {
+  background: #0f172a;
+  box-shadow: none;
+  border: 1rpx solid #1e293b;
+}
+
+.theme-dark .section-title text:first-child,
+.theme-dark .muted-strong,
+.theme-dark .button-primary,
+.theme-dark .button-secondary {
+  color: #e2e8f0;
+}
+
+.theme-dark .section-title text:last-child,
+.theme-dark .muted,
+.theme-dark .chip,
+.theme-dark .score-label,
+.theme-dark .report-time,
+.theme-dark .report-status,
+.theme-dark .member-detail,
+.theme-dark .member-source,
+.theme-dark .promo-detail,
+.theme-dark .promo-progress,
+.theme-dark .promo-rule,
+.theme-dark .openid-text,
+.theme-dark .guide-text,
+.theme-dark .desc,
+.theme-dark .review-state,
+.theme-dark .report-detail,
+.theme-dark .latest-text,
+.theme-dark .recent-meta,
+.theme-dark .recent-status,
+.theme-dark .empty-state,
+.theme-dark .error-message,
+.theme-dark .empty-message,
+.theme-dark .map-placeholder-text {
+  color: #94a3b8;
+}
+
+.theme-dark .chip {
+  background: #1e293b;
+}
+
+.theme-dark .chip.active {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.theme-dark .button-secondary {
+  background: #1e3a8a;
+}
+
+.theme-dark .button-primary {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+}
+
+.theme-dark .score-item,
+.theme-dark .score-card,
+.theme-dark .stat-box,
+.theme-dark .weather-note,
+.theme-dark .insight-item,
+.theme-dark .member-panel,
+.theme-dark .admin-input,
+.theme-dark .picker-field,
+.theme-dark .textarea,
+.theme-dark .question-input,
+.theme-dark .phenomenon-card,
+.theme-dark .uncertain-card,
+.theme-dark .image-upload,
+.theme-dark .note-card,
+.theme-dark .message-bubble,
+.theme-dark .theme-card {
+  background: #111827;
+  border-color: #1f2937;
+}
+
+.theme-dark .phenomenon-card.active,
+.theme-dark .uncertain-card.active,
+.theme-dark .image-upload,
+.theme-dark .member-advice {
+  background: #172554;
+}
+
+.theme-dark .park-name,
+.theme-dark .recommended-name,
+.theme-dark .report-author,
+.theme-dark .member-headline,
+.theme-dark .promo-headline,
+.theme-dark .theme-title,
+.theme-dark .theme-desc,
+.theme-dark .account-name,
+.theme-dark .title,
+.theme-dark .park-desc,
+.theme-dark .recommend-text,
+.theme-dark .report-content,
+.theme-dark .insight-value,
+.theme-dark .phenomenon-title,
+.theme-dark .phenomenon-desc,
+.theme-dark .uncertain-title,
+.theme-dark .uncertain-desc,
+.theme-dark .note-text,
+.theme-dark .hero-title,
+.theme-dark .hero-subtitle,
+.theme-dark .summary-label,
+.theme-dark .helper-desc,
+.theme-dark .question-input,
+.theme-dark .textarea,
+.theme-dark .form-label,
+.theme-dark .theme-title,
+.theme-dark .park-meta,
+.theme-dark .recommended-meta,
+.theme-dark .park-foot,
+.theme-dark .weather-summary,
+.theme-dark .weather-effect,
+.theme-dark .weather-time,
+.theme-dark .error-title,
+.theme-dark .empty-title {
+  color: #e2e8f0;
+}
+
+.theme-dark .score-value,
+.theme-dark .stat-value,
+.theme-dark .member-panel-title,
+.theme-dark .member-panel-text,
+.theme-dark .message-bubble,
+.theme-dark .picker-field,
+.theme-dark .upload-text,
+.theme-dark .report-image + view,
+.theme-dark .phenomenon-tip {
+  color: #e2e8f0;
+}
+
+.theme-dark .summary-item,
+.theme-dark .hero,
+.theme-dark .weather-panel,
+.theme-dark .recommend-text {
+  background: #0f172a;
+}
+
+.theme-dark .assistant-bubble {
+  background: #111827;
+  color: #e2e8f0;
+}
+
+.theme-dark .question-input,
+.theme-dark .textarea,
+.theme-dark .picker-field,
+.theme-dark .admin-input,
+.theme-dark input,
+.theme-dark textarea {
+  color: #e2e8f0;
+  caret-color: #60a5fa;
+}
+
+.input-placeholder {
+  color: #94a3b8;
+}
+
+.theme-dark .mini-button,
+.theme-dark .uncertain-card.active .uncertain-flag {
+  background: #1e3a8a;
+  color: #dbeafe;
+}
+
+.theme-dark .remove-button {
+  background: rgba(15, 23, 42, 0.9);
+}

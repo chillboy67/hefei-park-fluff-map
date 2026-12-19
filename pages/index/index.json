@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "合肥飞絮地图",
+  "usingComponents": {
+    "severity-tag": "/components/severity-tag/index"
+  }
+}

@@ -1,0 +1,157 @@
+<view class="page-shell {{themeMode === 'dark' ? 'theme-dark' : ''}}">
+  <view class="hero card">
+    <view class="hero-top">
+      <view>
+        <view class="hero-title">合肥飞絮地图</view>
+        <view class="hero-subtitle">按公园查看当前严重程度、近况趋势和用户现场上报。</view>
+      </view>
+    </view>
+    <view class="summary-grid">
+      <view class="summary-item">
+        <text class="summary-value">{{summary ? summary.severeCount : 0}}</text>
+        <text class="summary-label">治理关注及以上</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-value">{{summary ? summary.reportCount24h : 0}}</text>
+        <text class="summary-label">24h 上报数</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-value">{{summary ? summary.averageScore : 0}}</text>
+        <text class="summary-label">全市均值</text>
+      </view>
+    </view>
+    <view class="hero-actions">
+      <view class="button-primary action-button" bindtap="locateAndRecommend">离我最近的低风险公园</view>
+      <view class="button-secondary action-button" bindtap="goToReport">上传现场情况</view>
+    </view>
+    <view class="hero-foot muted">最近更新：{{summary ? summary.lastUpdatedText : '暂无更新'}}</view>
+  </view>
+
+  <view wx:if="{{loading || fallbackMode}}" class="card status-card">
+    <view class="status-title">{{loading ? '正在同步数据' : '本地基线可用'}}</view>
+    <view class="status-message">{{syncStatusText || '列表和上报入口可正常使用。'}}</view>
+  </view>
+
+  <view wx:if="{{loadError}}" class="card error-card">
+    <view class="error-title">页面已回退到可用视图</view>
+    <view class="error-message">{{loadErrorMessage}}</view>
+    <view class="button-secondary retry-button" bindtap="retryLoad">重新加载</view>
+  </view>
+
+  <view class="filter-card card">
+    <view class="section-title">
+      <text>筛选条件</text>
+      <text>{{displayParks.length}} 个公园</text>
+    </view>
+    <view class="filter-group">
+      <view class="filter-label">按行政区</view>
+      <view class="chip-row">
+        <view
+          wx:for="{{districtFilters}}"
+          wx:key="*this"
+          class="chip {{activeDistrict === item ? 'active' : ''}}"
+          bindtap="selectDistrict"
+          data-value="{{item}}"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+    <view class="filter-group">
+      <view class="chip {{onlyHighRisk ? 'active' : ''}}" bindtap="toggleHighRisk">只看较重及以上</view>
+    </view>
+  </view>
+
+  <view wx:if="{{recommendedPark}}" class="recommended card" bindtap="openPark" data-id="{{recommendedPark.id}}">
+    <view class="section-title">
+      <text>当前更适合去</text>
+      <text>综合近况推荐</text>
+    </view>
+    <view class="recommended-header">
+      <view>
+        <view class="recommended-name">{{recommendedPark.name || '未命名公园'}}</view>
+        <view class="recommended-meta">{{recommendedPark.district}} · {{recommendedPark.distanceText}}</view>
+      </view>
+      <severity-tag
+        level="{{recommendedPark.severity.level}}"
+        label="{{recommendedPark.severity.label}}"
+      ></severity-tag>
+    </view>
+    <view class="recommended-desc">{{recommendedPark.treeProfile}}</view>
+  </view>
+
+  <view class="section-title park-list-title">
+    <text>公园列表</text>
+    <text>按严重程度排序</text>
+  </view>
+
+  <view wx:if="{{ready && displayParks.length}}">
+    <view
+      wx:for="{{displayParks}}"
+      wx:key="id"
+      class="park-card card"
+      bindtap="openPark"
+      data-id="{{item.id}}"
+    >
+      <view class="park-header">
+        <view>
+          <view class="park-name">{{item.name || '未命名公园'}}</view>
+          <view class="park-meta">{{item.district}}</view>
+        </view>
+        <severity-tag level="{{item.severity.level}}" label="{{item.severity.label}}"></severity-tag>
+      </view>
+      <view class="park-score-row">
+        <view class="score-item">
+          <text class="score-label">综合得分</text>
+          <text class="score-value">{{item.severity.score}}</text>
+        </view>
+        <view class="score-item">
+          <text class="score-label">可信度</text>
+          <text class="score-value">{{item.confidence}}%</text>
+        </view>
+        <view class="score-item">
+          <text class="score-label">近 24h 上报</text>
+          <text class="score-value">{{item.reportCount24h}}</text>
+        </view>
+      </view>
+      <view class="park-desc">{{item.treeProfile}}</view>
+      <view class="park-foot">
+        <text>建议时段：{{item.bestTime}}</text>
+        <text>更新：{{item.lastUpdatedText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:elif="{{ready}}" class="card empty-card">
+    <view class="empty-title">当前筛选下没有结果</view>
+    <view class="empty-message">可以切回“全部”，或关闭“只看较重及以上”。</view>
+  </view>
+
+  <view wx:if="{{ready && mapVisible}}" class="map-card card">
+    <view class="section-title">
+      <text>地图总览</text>
+      <text>点击标记查看详情</text>
+    </view>
+    <map
+      id="parkMap"
+      class="city-map"
+      longitude="{{cityCenter.longitude}}"
+      latitude="{{cityCenter.latitude}}"
+      scale="11"
+      markers="{{markers}}"
+      bindmarkertap="handleMarkerTap"
+      show-location
+    ></map>
+  </view>
+
+  <view wx:elif="{{ready}}" class="card map-placeholder">
+    <view class="section-title">
+      <text>地图总览</text>
+      <text>列表仍可正常使用</text>
+    </view>
+    <view class="map-placeholder-text">
+      {{mapAutoDisabled ? '开发者工具中默认先显示稳定列表，你可以手动尝试加载地图。' : '地图组件正在准备中。'}}
+    </view>
+    <view wx:if="{{mapAutoDisabled}}" class="button-secondary retry-button" bindtap="revealMap">手动加载地图</view>
+  </view>
+</view>

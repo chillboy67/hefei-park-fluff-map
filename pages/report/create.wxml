@@ -1,0 +1,150 @@
+<view class="page-shell {{themeMode === 'dark' ? 'theme-dark' : ''}}">
+  <view wx:if="{{!isLoggedIn}}" class="card note-card">
+    <view class="section-title">
+      <text>提交上报前先登录</text>
+      <text>浏览不受影响</text>
+    </view>
+    <view class="note-text">你可以先查看地图和公园详情，确认需要参与反馈后再登录并提交上报。</view>
+    <view class="button-primary submit-button" bindtap="goLogin">去登录</view>
+  </view>
+
+  <view wx:if="{{promo}}" class="card promo-card">
+    <view class="section-title">
+      <text>{{promo.title}}</text>
+      <text>{{promo.periodText || promo.endsAtText}}</text>
+    </view>
+    <view class="promo-headline">{{promo.headline}}</view>
+    <view class="promo-detail">{{promo.detailText}}</view>
+    <view class="promo-progress">{{promo.progressText}}</view>
+    <view class="promo-rule">{{promo.ruleText}}</view>
+  </view>
+
+  <view class="card form-card">
+    <view class="section-title">
+      <text>上报现场情况</text>
+      <text>按现象提交</text>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">公园</view>
+      <picker range="{{parks}}" range-key="name" value="{{parkIndex}}" bindchange="handleParkChange">
+        <view class="picker-field">
+          {{selectedParkName || (parks[parkIndex] && parks[parkIndex].name) || '请选择公园'}}
+          <text class="picker-arrow">></text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <view class="upload-header">
+        <view class="form-label">你看到的情况</view>
+        <view class="muted">请选择最接近的一项</view>
+      </view>
+      <view class="phenomenon-list">
+        <view
+          wx:for="{{phenomenonOptions}}"
+          wx:key="level"
+          class="phenomenon-card {{phenomenonLevel === item.level ? 'active' : ''}}"
+          bindtap="selectPhenomenon"
+          data-level="{{item.level}}"
+        >
+          <view class="phenomenon-title">{{item.title}}</view>
+          <view class="phenomenon-desc">{{item.description}}</view>
+          <view class="phenomenon-tip">{{item.tip}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">你现在体感如何</view>
+      <view class="chip-row">
+        <view
+          wx:for="{{feelingOptions}}"
+          wx:key="id"
+          class="chip {{bodyFeeling === item.label ? 'active' : ''}}"
+          bindtap="selectFeeling"
+          data-value="{{item.label}}"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <view class="upload-header">
+        <view class="form-label">现场特征</view>
+        <view class="muted">可多选</view>
+      </view>
+      <view class="chip-row">
+        <view
+          wx:for="{{featureOptions}}"
+          wx:key="id"
+          class="chip {{item.selected ? 'active' : ''}}"
+          bindtap="toggleFeature"
+          data-value="{{item.label}}"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <view class="uncertain-card {{uncertain ? 'active' : ''}}" bindtap="toggleUncertain">
+        <view>
+          <view class="uncertain-title">我不太确定</view>
+          <view class="uncertain-desc">这条上报会降低权重，不会直接大幅影响公园等级。</view>
+        </view>
+        <view class="uncertain-flag">{{uncertain ? '已选' : '可选'}}</view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">补充描述</view>
+      <textarea
+        class="textarea"
+        maxlength="200"
+        placeholder-class="input-placeholder"
+        placeholder="比如：环湖步道风一吹会明显加重，靠树下停留会沾到衣服上。"
+        value="{{content}}"
+        bindinput="handleInput"
+      ></textarea>
+    </view>
+
+    <view class="form-group">
+      <view class="upload-header">
+        <view class="form-label">现场图片</view>
+        <view class="muted">最多 3 张</view>
+      </view>
+      <view class="image-grid">
+        <view class="image-upload" bindtap="chooseImages">
+          <text class="upload-plus">+</text>
+          <text class="upload-text">添加图片</text>
+        </view>
+        <view wx:for="{{images}}" wx:key="*this" class="image-item">
+          <image class="preview" src="{{item}}" mode="aspectFill"></image>
+          <view class="remove-button" bindtap="removeImage" data-index="{{index}}">x</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <view class="upload-header">
+        <view class="form-label">定位</view>
+        <view class="muted">{{locationText}}</view>
+      </view>
+      <view class="button-secondary" bindtap="getLocation">获取定位</view>
+    </view>
+
+    <view class="button-primary submit-button" bindtap="submitReport">提交上报</view>
+  </view>
+
+  <view class="card note-card">
+    <view class="section-title">
+      <text>可信度规则</text>
+      <text>自动兜底</text>
+    </view>
+    <view class="note-text">1. 系统会把“看到的情况、体感、现场特征”自动映射成内部等级。</view>
+    <view class="note-text">2. 人工审核通过后将公开摘要，会员可查看图片。请勿上传人脸、车牌、联系方式或含定位信息的照片。</view>
+    <view class="note-text">3. 模糊定位仅用于核验与公园的距离，不公开上报坐标。</view>
+  </view>
+</view>

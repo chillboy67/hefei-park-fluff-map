@@ -1,0 +1,109 @@
+﻿<view wx:if="{{park}}" class="page-shell {{themeMode === 'dark' ? 'theme-dark' : ''}}">
+  <view class="detail-hero card">
+    <view class="detail-top">
+      <view>
+        <view class="park-name">{{park.name || '未命名公园'}}</view>
+        <view class="park-meta">{{park.district}}</view>
+      </view>
+      <severity-tag level="{{park.severity.level}}" label="{{park.severity.label}}"></severity-tag>
+    </view>
+    <view class="hero-score">
+      <view class="score-card">
+        <text class="score-value">{{park.severity.score}}</text>
+        <text class="score-label">综合评分</text>
+      </view>
+      <view class="score-card">
+        <text class="score-value">{{park.confidence}}%</text>
+        <text class="score-label">可信度</text>
+      </view>
+      <view class="score-card">
+        <text class="score-value">{{park.reportCount24h}}</text>
+        <text class="score-label">24h 上报</text>
+      </view>
+    </view>
+    <view class="hero-tip">{{park.severity.tip}}</view>
+  </view>
+
+  <view class="card map-card">
+    <view class="section-title">
+      <text>位置与建议</text>
+      <text>{{park.lastUpdatedText}}</text>
+    </view>
+    <map
+      class="detail-map"
+      longitude="{{park.location.lng}}"
+      latitude="{{park.location.lat}}"
+      scale="14"
+      markers="{{marker}}"
+      show-location
+    ></map>
+    <view class="insight-row">
+      <view class="insight-item">
+        <text class="insight-label">建议时段</text>
+        <text class="insight-value">{{park.bestTime}}</text>
+      </view>
+      <view class="insight-item">
+        <text class="insight-label">风险标签</text>
+        <text class="insight-value">{{park.riskTagsText}}</text>
+      </view>
+    </view>
+    <view class="park-desc">{{park.treeProfile}}</view>
+    <view class="recommend-text">{{park.recommendedText}}</view>
+  </view>
+
+  <view class="card trend-card">
+    <view class="section-title">
+      <text>近 5 日趋势</text>
+      <text>按每日均值估算</text>
+    </view>
+    <view class="trend-chart">
+      <view wx:for="{{trendBars}}" wx:key="label" class="trend-item">
+        <view class="bar-wrapper">
+          <view class="trend-bar level-{{item.value}}" style="height: {{item.height}}rpx;"></view>
+        </view>
+        <view class="trend-label">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card report-card">
+    <view class="section-title">
+      <text>最近上报</text>
+      <text>{{park.reports.length}} 条</text>
+    </view>
+    <view wx:for="{{park.reports}}" wx:key="id" class="report-item">
+      <view class="report-head">
+        <view>
+          <view class="report-author">{{item.authorName}}</view>
+          <view class="report-time">{{item.relativeTime}} · {{item.summaryText}}</view>
+        </view>
+        <severity-tag compact="{{true}}" level="{{item.severity}}"></severity-tag>
+      </view>
+      <view class="report-content">{{item.displayContent || item.content}}</view>
+      <view wx:if="{{hasMemberAccess && item.memberSummary}}" class="member-panel">
+        <view class="member-panel-title">会员现场解读</view>
+        <view class="member-panel-text">{{item.memberSummary}}</view>
+      </view>
+      <view wx:if="{{hasMemberAccess && item.memberAdvice}}" class="member-panel member-advice">
+        <view class="member-panel-title">AI 出行建议</view>
+        <view class="member-panel-text">{{item.memberAdvice}}</view>
+      </view>
+      <view wx:if="{{hasMemberAccess && item.images.length}}" class="report-images">
+        <image
+          wx:for="{{item.images}}"
+          wx:for-item="image"
+          wx:key="*this"
+          class="report-image"
+          mode="aspectFill"
+          src="{{image}}"
+          bindtap="previewImage"
+          data-src="{{image}}"
+          data-urls="{{item.images}}"
+        ></image>
+      </view>
+      <view class="report-status">{{item.status}} · {{item.createdText}}</view>
+    </view>
+  </view>
+
+  <view class="button-primary bottom-button" bindtap="goReport">上报这个公园的最新情况</view>
+</view>

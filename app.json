@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/report/create",
+    "pages/mine/index",
+    "pages/assistant/index",
+    "pages/admin/review",
+    "pages/park/detail",
+    "pages/auth/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "合肥飞絮地图",
+    "navigationBarBackgroundColor": "#F8FAFC",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F1F5F9",
+    "backgroundTextStyle": "light"
+  },
+  "permission": {
+    "scope.userFuzzyLocation": {
+      "desc": "你的模糊位置信息将用于推荐附近低风险公园和辅助核验现场上报位置"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getFuzzyLocation"
+  ],
+  "tabBar": {
+    "color": "#64748B",
+    "selectedColor": "#2563EB",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "地图",
+        "iconPath": "assets/tab-map.png",
+        "selectedIconPath": "assets/tab-map-active.png"
+      },
+      {
+        "pagePath": "pages/report/create",
+        "text": "上报",
+        "iconPath": "assets/tab-report.png",
+        "selectedIconPath": "assets/tab-report-active.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "assets/tab-mine.png",
+        "selectedIconPath": "assets/tab-mine-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

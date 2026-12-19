@@ -1,0 +1,89 @@
+.access-card,
+.helper-card,
+.chat-card {
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.desc,
+.helper-desc {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: #475569;
+}
+
+.picker-field,
+.question-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 22rpx 24rpx;
+  border-radius: 16rpx;
+  background: #f8fafc;
+  font-size: 28rpx;
+  color: #0f172a;
+}
+
+.picker-field {
+  margin-top: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.picker-arrow {
+  color: #94a3b8;
+}
+
+.chat-list {
+  max-height: 720rpx;
+}
+
+.message-row + .message-row {
+  margin-top: 16rpx;
+}
+
+.message-row {
+  display: flex;
+}
+
+.user-row {
+  justify-content: flex-end;
+}
+
+.assistant-row {
+  justify-content: flex-start;
+}
+
+.message-bubble {
+  max-width: 88%;
+  padding: 20rpx 22rpx;
+  border-radius: 18rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+}
+
+.assistant-bubble {
+  background: #f8fafc;
+  color: #334155;
+}
+
+.user-bubble {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+}
+
+.question-input {
+  min-height: 180rpx;
+  margin: 24rpx 0;
+}
+
+.auth-entry {
+  margin-top: 24rpx;
+}

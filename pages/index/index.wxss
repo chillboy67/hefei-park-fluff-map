@@ -1,0 +1,274 @@
+.hero {
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  background: linear-gradient(140deg, #eff6ff, #ffffff);
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20rpx;
+}
+
+.hero-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.hero-subtitle {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.hero-badge {
+  flex-shrink: 0;
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 22rpx;
+}
+
+.summary-grid {
+  margin-top: 28rpx;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+}
+
+.summary-item {
+  padding: 22rpx 16rpx;
+  border-radius: 16rpx;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.summary-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
+.summary-label {
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.hero-actions {
+  margin-top: 24rpx;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+
+.action-button {
+  font-size: 26rpx;
+}
+
+.hero-foot {
+  margin-top: 20rpx;
+  font-size: 24rpx;
+}
+
+.weather-panel {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  border-radius: 16rpx;
+  background: #ffffff;
+}
+
+.weather-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.weather-summary,
+.weather-effect,
+.weather-time {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.weather-summary {
+  color: #334155;
+}
+
+.weather-effect {
+  color: #1d4ed8;
+}
+
+.weather-time {
+  color: #64748b;
+}
+
+.map-card,
+.filter-card,
+.recommended,
+.park-card {
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.city-map {
+  width: 100%;
+  height: 460rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.filter-group + .filter-group {
+  margin-top: 20rpx;
+}
+
+.filter-label {
+  margin-bottom: 12rpx;
+  font-size: 24rpx;
+  color: #475569;
+}
+
+.recommended-header,
+.park-header,
+.park-foot,
+.park-score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.recommended-header > view,
+.park-header > view {
+  flex: 1;
+  min-width: 0;
+}
+
+.recommended-name,
+.park-name {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recommended-meta,
+.park-meta {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.recommended-desc,
+.park-desc {
+  margin-top: 18rpx;
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: #334155;
+}
+
+.park-list-title {
+  margin-bottom: 18rpx;
+}
+
+.park-score-row {
+  margin-top: 20rpx;
+  align-items: stretch;
+}
+
+.score-item {
+  flex: 1;
+  padding: 18rpx 16rpx;
+  border-radius: 14rpx;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.score-label {
+  font-size: 22rpx;
+  color: #64748b;
+}
+
+.score-value {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.park-foot {
+  margin-top: 18rpx;
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.error-card,
+.empty-card,
+.status-card,
+.map-placeholder {
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.status-card {
+  background: #f8fafc;
+  border: 1rpx solid #e2e8f0;
+  box-shadow: none;
+}
+
+.status-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.status-message {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #64748b;
+}
+
+.theme-dark .status-card {
+  background: #111827;
+  border-color: #1f2937;
+}
+
+.theme-dark .status-title {
+  color: #e2e8f0;
+}
+
+.theme-dark .status-message {
+  color: #94a3b8;
+}
+
+.error-title,
+.empty-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.error-message,
+.empty-message,
+.map-placeholder-text {
+  margin-top: 12rpx;
+  font-size: 25rpx;
+  line-height: 1.7;
+  color: #475569;
+}
+
+.retry-button {
+  margin-top: 20rpx;
+}

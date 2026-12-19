@@ -1,0 +1,13 @@
+<view class="auth-page">
+  <view class="card auth-card">
+    <view class="auth-title">微信登录</view>
+    <view class="auth-subtitle">
+      登录后可同步你的上报记录、会员权益和夜间模式设置。未登录也可以先浏览地图和公园详情。
+    </view>
+    <view class="button-primary auth-button" bindtap="handleWechatLogin">
+      {{submitting ? "登录中..." : "微信一键登录"}}
+    </view>
+    <view class="auth-tip">只有在你主动登录后，系统才会同步你的账号、上报记录和会员状态。</view>
+    <view wx:if="{{isLoggedIn}}" class="button-secondary auth-button" bindtap="goHome">返回地图</view>
+  </view>
+</view>

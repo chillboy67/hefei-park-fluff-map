@@ -1,0 +1,82 @@
+<view class="page-shell {{themeMode === 'dark' ? 'theme-dark' : ''}}">
+  <view wx:if="{{viewer && !viewer.isAdmin}}" class="card access-card">
+    <view class="title">管理员权限未开启</view>
+    <view class="desc">请先回到“我的”页面，用管理员引导码为当前微信号开通管理员权限。</view>
+  </view>
+
+  <view wx:elif="{{viewer && viewer.isAdmin}}">
+    <view class="card filter-card">
+      <view class="section-title">
+        <text>审核队列</text>
+        <text>{{reports.length}} 条</text>
+      </view>
+      <view class="chip-row">
+        <view
+          wx:for="{{reviewStates}}"
+          wx:key="value"
+          class="chip {{activeReviewState === item.value ? 'active' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="selectReviewState"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{reports.length}}">
+      <view wx:for="{{reports}}" wx:key="id" class="card report-card">
+        <view class="report-head">
+          <view>
+            <view class="park-name">{{item.parkName}}</view>
+            <view class="report-meta">{{item.relativeTime}} · {{item.status}}</view>
+          </view>
+          <view class="review-state">{{item.reviewState}}</view>
+        </view>
+
+        <view class="report-content">{{item.content}}</view>
+        <view wx:if="{{item.publicSummary}}" class="report-detail">公开总结：{{item.publicSummary}}</view>
+        <view wx:if="{{item.memberSummary}}" class="report-detail">会员摘要：{{item.memberSummary}}</view>
+        <view wx:if="{{item.memberAdvice}}" class="report-detail">会员建议：{{item.memberAdvice}}</view>
+        <view wx:if="{{item.bodyFeeling}}" class="report-detail">体感：{{item.bodyFeeling}}</view>
+        <view wx:if="{{item.sceneFeaturesText}}" class="report-detail">特征：{{item.sceneFeaturesText}}</view>
+        <view wx:if="{{item.confidenceTier}}" class="report-detail">置信层级：{{item.confidenceTier}}</view>
+        <view wx:if="{{item.moderationReason}}" class="report-detail">AI 审核：{{item.moderationReason}}</view>
+        <view wx:if="{{item.locationAuditText}}" class="report-detail">定位核验：{{item.locationAuditText}}</view>
+
+        <view wx:if="{{item.images.length}}" class="report-images">
+          <image
+            wx:for="{{item.images}}"
+            wx:for-item="image"
+            wx:key="*this"
+            class="report-image"
+            mode="aspectFill"
+            src="{{image}}"
+            bindtap="previewImage"
+            data-src="{{image}}"
+            data-urls="{{item.images}}"
+          ></image>
+        </view>
+
+        <input
+          class="note-input"
+          placeholder="审核备注，可选"
+          value="{{item.draftNote}}"
+          data-index="{{index}}"
+          bindinput="handleNoteInput"
+        ></input>
+
+        <view class="report-detail">通过后摘要会公开，会员可查看图片和会员摘要。如含个人信息，请驳回。</view>
+        <view class="action-row">
+          <view class="button-secondary action-btn" data-index="{{index}}" data-decision="reject" bindtap="submitDecision">驳回</view>
+          <view class="button-secondary action-btn" data-index="{{index}}" data-decision="offline" bindtap="submitDecision">下架</view>
+          <view class="button-primary action-btn" data-index="{{index}}" data-decision="approve" bindtap="submitDecision">通过</view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="card access-card">
+      <view class="title">当前没有记录</view>
+      <view class="desc">这个筛选条件下暂无可处理的上报。</view>
+    </view>
+  </view>
+</view>

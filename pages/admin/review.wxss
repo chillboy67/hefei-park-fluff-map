@@ -1,0 +1,92 @@
+.filter-card,
+.report-card,
+.access-card {
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.desc,
+.report-meta,
+.report-detail,
+.review-state {
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.desc {
+  margin-top: 12rpx;
+  line-height: 1.7;
+}
+
+.report-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+  align-items: center;
+}
+
+.park-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.report-meta {
+  margin-top: 8rpx;
+}
+
+.review-state {
+  flex-shrink: 0;
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  background: #f1f5f9;
+}
+
+.report-content {
+  margin-top: 18rpx;
+  font-size: 28rpx;
+  line-height: 1.7;
+  color: #334155;
+}
+
+.report-detail {
+  margin-top: 10rpx;
+}
+
+.report-images {
+  margin-top: 18rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.report-image {
+  width: 200rpx;
+  height: 160rpx;
+  border-radius: 8rpx;
+}
+
+.note-input {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  background: #f8fafc;
+  font-size: 28rpx;
+  color: #0f172a;
+}
+
+.action-row {
+  margin-top: 20rpx;
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-btn {
+  flex: 1;
+}

@@ -1,0 +1,65 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: park-backend-local
+    ports:
+      - "127.0.0.1:3100:3100"
+    environment:
+      PORT: 3100
+      HOST: 0.0.0.0
+      APP_BASE_URL: http://localhost:3100
+      DATABASE_URL: postgresql://park:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/park_app
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      OBJECT_STORAGE_PROVIDER: minio
+      OBJECT_STORAGE_BUCKET: park-report-assets
+      OBJECT_STORAGE_PUBLIC_BASE_URL: http://localhost:9000
+      UPLOAD_URL_TTL_SECONDS: 900
+      ASSET_URL_TTL_SECONDS: 300
+    depends_on:
+      - postgres
+      - redis
+      - minio
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: park-postgres-local
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: park_app
+      POSTGRES_USER: park
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/sql/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+
+  redis:
+    image: redis:7-alpine
+    container_name: park-redis-local
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+
+  minio:
+    image: minio/minio:latest
+    container_name: park-minio-local
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - minio_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:

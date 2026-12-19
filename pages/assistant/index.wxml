@@ -1,0 +1,52 @@
+<view class="page-shell {{themeMode === 'dark' ? 'theme-dark' : ''}}">
+  <view wx:if="{{!canUse}}" class="card access-card">
+    <view class="title">{{accessTitle}}</view>
+    <view class="desc">{{accessDesc}}</view>
+    <view wx:if="{{!isLoggedIn}}" class="button-primary auth-entry" bindtap="goLogin">去登录</view>
+  </view>
+
+  <view wx:else>
+    <view class="card helper-card">
+      <view class="section-title">
+        <text>AI 问答</text>
+        <text>会员专享</text>
+      </view>
+      <view class="helper-desc">先选公园再提问。</view>
+      <picker range="{{parks}}" range-key="name" value="{{parkIndex}}" bindchange="handleParkChange">
+        <view class="picker-field">
+          {{parks[parkIndex] ? parks[parkIndex].name : '不限定公园'}}
+          <text class="picker-arrow">></text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="card chat-card">
+      <view class="section-title">
+        <text>对话记录</text>
+        <text>{{messages.length}} 条</text>
+      </view>
+      <scroll-view class="chat-list" scroll-y>
+        <view
+          wx:for="{{messages}}"
+          wx:key="id"
+          class="message-row {{item.role === 'user' ? 'user-row' : 'assistant-row'}}"
+        >
+          <view class="message-bubble {{item.role === 'user' ? 'user-bubble' : 'assistant-bubble'}}">
+            {{item.content}}
+          </view>
+        </view>
+      </scroll-view>
+      <textarea
+        class="question-input"
+        maxlength="200"
+        placeholder-class="input-placeholder"
+        placeholder="比如：今天下午逍遥津还适合带孩子去吗？"
+        value="{{question}}"
+        bindinput="handleQuestionInput"
+      ></textarea>
+      <view class="button-primary" bindtap="sendQuestion">
+        {{submitting ? '回答中...' : '发送问题'}}
+      </view>
+    </view>
+  </view>
+</view>

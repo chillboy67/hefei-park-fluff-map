@@ -1,0 +1,122 @@
+<view class="page-shell {{themeMode === 'dark' ? 'theme-dark' : ''}}">
+  <view wx:if="{{!isLoggedIn}}" class="card profile-card">
+    <view class="profile-title">先浏览，再决定是否登录</view>
+    <view class="profile-subtitle">未登录也可以查看地图、公园详情和公开信息。登录后才会同步你的上报记录、会员权益和夜间模式。</view>
+    <view class="button-primary" bindtap="goLogin">微信登录</view>
+  </view>
+
+  <block wx:else>
+    <view class="card profile-card">
+      <view class="profile-title">我的上报看板</view>
+      <view class="profile-subtitle">上报经人工审核通过后，才会参与公园飞絮等级计算。</view>
+      <view class="stats-grid">
+        <view class="stat-box">
+          <text class="stat-value">{{stats ? stats.totalReports : 0}}</text>
+          <text class="stat-label">累计上报</text>
+        </view>
+        <view class="stat-box">
+          <text class="stat-value">{{stats ? stats.photoReports : 0}}</text>
+          <text class="stat-label">带图上报</text>
+        </view>
+        <view class="stat-box">
+          <text class="stat-value">{{stats ? stats.pendingReports : 0}}</text>
+          <text class="stat-label">待复核</text>
+        </view>
+      </view>
+      <view class="muted latest-text">最近提交：{{stats ? stats.lastSubmittedText : '暂无记录'}}</view>
+    </view>
+
+    <view class="card recent-card">
+      <view class="section-title">
+        <text>我的最近上报</text>
+        <text>{{stats ? stats.recentReports.length : 0}} 条</text>
+      </view>
+      <view wx:if="{{stats && stats.recentReports.length}}">
+        <view wx:for="{{stats.recentReports}}" wx:key="id" class="recent-item">
+          <view>
+            <view class="recent-park">{{item.parkName}}</view>
+            <view class="recent-meta">{{item.relativeTime}} · {{item.severityMeta.label}}</view>
+          </view>
+          <view class="recent-status">{{item.status}}</view>
+        </view>
+      </view>
+      <view wx:else class="empty-state">还没有上报记录，先去地图页看看最近情况。</view>
+    </view>
+
+    <view class="card member-card">
+      <view class="section-title">
+        <text>会员状态</text>
+        <text>{{viewer && (viewer.isAdmin || (viewer.membership && viewer.membership.isActive)) ? '会员中' : '普通用户'}}</text>
+      </view>
+      <view class="member-headline">
+        {{viewer && (viewer.isAdmin || (viewer.membership && viewer.membership.isActive)) ? '可查看现场图片、AI 出行建议和 AI 问答' : '当前仅可查看公开 AI 总结'}}
+      </view>
+      <view class="member-detail" wx:if="{{viewer && viewer.isAdmin}}">管理员默认拥有全部会员能力。</view>
+      <view class="member-detail" wx:elif="{{viewer && viewer.membership && viewer.membership.isActive}}">
+        会员有效期至 {{viewer.membership.expiresAtText || '稍后同步'}}，剩余 {{viewer.membership.remainingDays}} 天。
+      </view>
+      <view class="member-detail" wx:else>
+        当前可通过限时活动获得 8 天会员。达标后系统自动开通。
+      </view>
+      <view wx:if="{{viewer && viewer.membership && viewer.membership.source && !viewer.isAdmin}}" class="member-source">
+        来源：{{viewer.membership.source}}
+      </view>
+      <view wx:if="{{hasMemberAccess}}" class="theme-card">
+        <view>
+          <view class="theme-title">夜间模式</view>
+          <view class="theme-desc">会员可开启深色界面，夜间查看更舒适。</view>
+        </view>
+        <switch checked="{{themeMode === 'dark'}}" color="#2563EB" bindchange="toggleThemeMode"></switch>
+      </view>
+      <view wx:if="{{hasMemberAccess}}" class="member-actions">
+        <view class="button-primary action-button" bindtap="goAiAssistant">AI 助手</view>
+      </view>
+    </view>
+
+    <view wx:if="{{showPromo}}" class="card promo-card">
+      <view class="section-title">
+        <text>{{viewer.promo.title}}</text>
+        <text>{{viewer.promo.periodText || viewer.promo.endsAtText}}</text>
+      </view>
+      <view class="promo-headline">{{viewer.promo.headline}}</view>
+      <view class="promo-detail">{{viewer.promo.detailText}}</view>
+      <view class="promo-progress">{{viewer.promo.progressText}}</view>
+      <view class="promo-rule">{{viewer.promo.ruleText}}</view>
+    </view>
+
+    <view class="card viewer-card">
+      <view class="section-title">
+        <text>账号与权限</text>
+        <text>{{viewer && viewer.isAdmin ? '管理员' : '普通用户'}}</text>
+      </view>
+
+      <view class="account-name">{{viewer && viewer.displayName ? viewer.displayName : '微信用户'}}</view>
+
+      <view class="openid-row">
+        <view class="openid-text">OpenID（已隐藏）</view>
+        <view class="mini-button" bindtap="copyOpenId">复制完整 ID</view>
+      </view>
+
+      <view wx:if="{{viewer && viewer.isAdmin}}" class="admin-panel">
+        <view class="guide-text">当前账号已具备管理员权限，可进入审核台处理待审核内容。</view>
+        <view class="button-primary" bindtap="goAdminReview">进入审核台</view>
+      </view>
+
+      <view wx:else class="admin-panel">
+        <view class="guide-text">如果你是运营管理员，可以输入管理员引导码，把当前微信账号登记为管理员。</view>
+        <input
+          class="admin-input"
+          password
+          placeholder="输入管理员引导码"
+          value="{{adminCode}}"
+          bindinput="handleAdminCodeInput"
+        ></input>
+        <view class="button-secondary" bindtap="enableAdminMode">开启管理员权限</view>
+      </view>
+    </view>
+
+    <view class="button-secondary logout-button" bindtap="handleLogout">退出登录</view>
+  </block>
+
+  <view class="button-primary" bindtap="goHome">返回地图</view>
+</view>

@@ -1,0 +1,16 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid transparent;
+  font-size: 24rpx;
+  line-height: 1;
+  box-sizing: border-box;
+}
+
+.tag.compact {
+  padding: 8rpx 14rpx;
+  font-size: 22rpx;
+}

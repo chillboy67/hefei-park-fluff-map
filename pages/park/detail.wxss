@@ -1,0 +1,212 @@
+﻿.detail-hero,
+.map-card,
+.trend-card,
+.report-card {
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.detail-top,
+.hero-score,
+.report-head,
+.insight-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.detail-top > view {
+  flex: 1;
+  min-width: 0;
+}
+
+.park-name {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-score {
+  margin-top: 24rpx;
+}
+
+.score-card {
+  flex: 1;
+  padding: 20rpx 16rpx;
+  border-radius: 16rpx;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.score-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
+.score-label,
+.insight-label,
+.report-time,
+.report-status {
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.hero-tip,
+.weather-note,
+.park-desc,
+.recommend-text,
+.report-content {
+  margin-top: 18rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: #334155;
+}
+
+.weather-note {
+  padding: 18rpx 20rpx;
+  border-radius: 14rpx;
+  background: #f8fafc;
+}
+
+.detail-map {
+  width: 100%;
+  height: 360rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.insight-row {
+  margin-top: 18rpx;
+  align-items: stretch;
+  flex-direction: column;
+}
+
+.insight-item {
+  padding: 18rpx 20rpx;
+  border-radius: 14rpx;
+  background: #f8fafc;
+}
+
+.insight-value {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  color: #0f172a;
+  line-height: 1.6;
+}
+
+.recommend-text {
+  padding: 18rpx 20rpx;
+  border-radius: 14rpx;
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.trend-chart {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18rpx;
+  height: 260rpx;
+}
+
+.trend-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bar-wrapper {
+  width: 100%;
+  height: 200rpx;
+  display: flex;
+  align-items: flex-end;
+}
+
+.trend-bar {
+  width: 100%;
+  border-radius: 12rpx 12rpx 0 0;
+  background: #cbd5e1;
+}
+
+.trend-bar.level-0,
+.trend-bar.level-1 {
+  background: linear-gradient(180deg, #34d399, #10b981);
+}
+
+.trend-bar.level-2 {
+  background: linear-gradient(180deg, #fbbf24, #f59e0b);
+}
+
+.trend-bar.level-3 {
+  background: linear-gradient(180deg, #fb923c, #ea580c);
+}
+
+.trend-bar.level-4 {
+  background: linear-gradient(180deg, #f87171, #dc2626);
+}
+
+.trend-label {
+  margin-top: 14rpx;
+  font-size: 22rpx;
+  color: #64748b;
+}
+
+.report-item + .report-item {
+  margin-top: 22rpx;
+  padding-top: 22rpx;
+  border-top: 1rpx solid #e2e8f0;
+}
+
+.report-author {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.member-panel {
+  margin-top: 16rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 14rpx;
+  background: #f8fafc;
+}
+
+.member-advice {
+  background: #eff6ff;
+}
+
+.member-panel-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.member-panel-text {
+  margin-top: 8rpx;
+  font-size: 25rpx;
+  line-height: 1.7;
+  color: #334155;
+}
+
+.report-images {
+  margin-top: 18rpx;
+  display: flex;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.report-image {
+  width: 200rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  background: #e2e8f0;
+}
+
+.bottom-button {
+  margin-bottom: 28rpx;
+}

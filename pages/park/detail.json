@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "公园详情",
+  "usingComponents": {
+    "severity-tag": "/components/severity-tag/index"
+  }
+}

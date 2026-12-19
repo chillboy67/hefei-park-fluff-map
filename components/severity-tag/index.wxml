@@ -1,0 +1,6 @@
+<view
+  class="tag {{compact ? 'compact' : ''}}"
+  style="background: {{tone.bgColor}}; color: {{tone.color}}; border-color: {{tone.borderColor}};"
+>
+  {{label || tone.label}}
+</view>
